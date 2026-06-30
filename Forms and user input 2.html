@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Student Directory</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    
+    <script type="text/babel">
+
+    function StudentData() {
+      // 1. Your 20 students dataset living completely inside the component!
+      const localStudents = [
+        {"name": "Abubakar Bello", "age": 20, "major": "Computer Science", "gpa": 3.8, "status": "Active"},
+        {"name": "Chinedu Okafor", "age": 21, "major": "Electrical Engineering", "gpa": 3.5, "status": "Active"},
+        {"name": "Ekene Nwosu", "age": 22, "major": "Cybersecurity", "gpa": 3.9, "status": "Active"},
+        {"name": "Funmi Adebayo", "age": 19, "major": "Data Science", "gpa": 3.7, "status": "Active"},
+        {"name": "Grace Samuel", "age": 23, "major": "Information Technology", "gpa": 3.2, "status": "Probation"},
+        {"name": "Ibrahim Hassan", "age": 20, "major": "Computer Science", "gpa": 3.6, "status": "Active"},
+        {"name": "Joy Ngozi", "age": 21, "major": "Mechanical Engineering", "gpa": 3.4, "status": "Active"},
+        {"name": "Kelechi Amadi", "age": 22, "major": "Software Engineering", "gpa": 3.9, "status": "Active"},
+        {"name": "Musa Ibrahim", "age": 24, "major": "Data Science", "gpa": 3.1, "status": "Active"},
+        {"name": "Nneka Okeke", "age": 19, "major": "Cybersecurity", "gpa": 4.0, "status": "Active"},
+        {"name": "Oluwaseun Ajayi", "age": 20, "major": "Computer Science", "gpa": 3.3, "status": "Active"},
+        {"name": "Precious Ali", "age": 22, "major": "Information Technology", "gpa": 2.8, "status": "Probation"},
+        {"name": "Sani Yusuf", "age": 21, "major": "Electrical Engineering", "gpa": 3.5, "status": "Active"},
+        {"name": "Tunde Bakare", "age": 23, "major": "Software Engineering", "gpa": 3.7, "status": "Active"},
+        {"name": "Uche Silva", "age": 20, "major": "Mechanical Engineering", "gpa": 3.2, "status": "Active"},
+        {"name": "Victoria John", "age": 21, "major": "Data Science", "gpa": 3.6, "status": "Active"},
+        {"name": "Wasiu Alao", "age": 22, "major": "Computer Science", "gpa": 3.0, "status": "Active"},
+        {"name": "Yusuf Kazaure", "age": 19, "major": "Cybersecurity", "gpa": 3.8, "status": "Active"},
+        {"name": "Zainab Umar", "age": 20, "major": "Software Engineering", "gpa": 3.4, "status": "Active"},
+        {"name": "Anthonia Egwu", "age": 23, "major": "Information Technology", "gpa": 3.9, "status": "Active"}
+      ];
+
+      const [searchTerm, setSearchTerm] = React.useState("");
+      // Set the default visible list to show ALL students initially
+      const [displayedStudents, setDisplayedStudents] = React.useState(localStudents);
+
+      function handleSearch() {
+        if (!searchTerm) {
+          alert("Enter something joor!");
+          return;
+        }
+        
+        // Filter through the local array instead of making a fetch request!
+        const filteredResults = localStudents.filter((student) => {
+          return student.name.toLowerCase().includes(searchTerm.toLowerCase());
+        });
+
+        setDisplayedStudents(filteredResults);
+      }
+
+      return (
+        <div>
+          <h1>🏫 Student Directory</h1>
+
+          <input
+            placeholder="Type a student name here..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button onClick={handleSearch}>Enter</button>
+
+          {/* Added a reset button so you can see all 20 students again quickly */}
+          <button onClick={() => { setDisplayedStudents(localStudents); setSearchTerm(""); }} style={{ marginLeft: "5px" }}>
+            Reset
+          </button>
+
+          <hr />
+
+          <div>
+            {displayedStudents.map((student, index) => (
+              <div key={index} style={{ border: "1px solid black", margin: "10px", padding: "10px", borderRadius: "5px", maxWidth: "300px" }}>
+                <h3>Name: {student.name}</h3>
+                <p>Major: {student.major}</p>
+                <p>Age: {student.age}</p>
+                <p>GPA: {student.gpa}</p>
+                <p>Status: {student.status}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<StudentData />);
+    </script>
+  </body>
+</html>
